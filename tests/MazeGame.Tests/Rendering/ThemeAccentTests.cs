@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using MazeGame.Core.Game;
 using MazeGame.UI.Rendering;
 using Raylib_cs;
+using MazeGame.Core.Game.Content;
 
 namespace MazeGame.Tests.Rendering;
 

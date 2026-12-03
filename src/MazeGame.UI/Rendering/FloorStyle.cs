@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using MazeGame.Core.Game;
 using Raylib_cs;
+using MazeGame.Core.Game.Content;
 
 namespace MazeGame.UI.Rendering;
 

@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Text;
 using MazeGame.Core.Game;
 using MazeGame.Core.Maze;
+using MazeGame.Core.Game.Content;
+using MazeGame.Core.Game.Runs;
 
 namespace MazeGame.UI.Rendering;
 

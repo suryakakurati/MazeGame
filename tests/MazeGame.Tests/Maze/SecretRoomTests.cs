@@ -5,6 +5,8 @@ using MazeGame.Core.Game;
 using MazeGame.Core.Maze;
 using MazeGame.Core.Pathfinding;
 using Xunit;
+using MazeGame.Core.Game.Content;
+using MazeGame.Core.Game.Runs;
 
 namespace MazeGame.Tests.Maze;
 

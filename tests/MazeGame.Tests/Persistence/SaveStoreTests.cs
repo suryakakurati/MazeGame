@@ -3,6 +3,7 @@ using System.IO;
 using MazeGame.Core.Game;
 using MazeGame.UI.Persistence;
 using Xunit;
+using MazeGame.Core.Game.Runs;
 
 namespace MazeGame.Tests.Persistence;
 

@@ -3,6 +3,8 @@ using MazeGame.Core.Game;
 using MazeGame.Core.Maze;
 using MazeGame.Core.Pathfinding;
 using MazeGame.Tests.TestDoubles;
+using MazeGame.Core.Game.Runs;
+using MazeGame.Core.Game.Content;
 
 namespace MazeGame.Tests.Game;
 

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using MazeGame.Core.Game.Content;
 
 namespace MazeGame.UI.Audio;
 
@@ -17,7 +18,7 @@ public sealed record Motif(int[] Degrees, int Spacing);
 /// <remarks>
 /// <para>
 /// The list is in floor order and its ids are the atlas ids, so floor N's music and floor N's
-/// tiles cannot drift apart. A test compares it with <see cref="MazeGame.Core.Game.FloorCatalog"/>
+/// tiles cannot drift apart. A test compares it with <see cref="MazeGame.Core.Game.Content.FloorCatalog"/>
 /// for exactly that reason.
 /// </para>
 /// <para>

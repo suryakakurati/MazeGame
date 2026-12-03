@@ -51,60 +51,55 @@ and Tests never point at UI.
 ```
 MazeGame.sln
 Directory.Build.props          shared compiler settings for all projects
-.editorconfig                  style + naming rules
+.editorconfig                  style and naming rules
+docs/                          process history: decisions, progress, roadmap, onboarding
 references/                    team reference art used for the palette (not loaded by the game)
 src/MazeGame.Core/
   Abstractions/                interfaces and the seeded random source
   Maze/                        disjoint set, grid/cell model, maze shape masks (rect/blob/ellipse),
-                               maze generators (perfect + braid)
+                               maze generators (perfect + braid), secret-room carving
   Pathfinding/                 binary min-heap and Dijkstra (the enemy AI lives in GameState)
-  Game/                        GameConfig, GameStatus, GameState (rules, enemy AI, momentum),
-                               GameEvent (the moments the UI reacts to),
-                               FloorDefinition/FloorCatalog, Campaign (run sequence, hearts),
-                               Card/CardEffect/CardCatalog, RunModifiers, Draft/DraftFactory
-  Content/Generated/ (UI)      committed sprite atlases (*-tiles.png), font.png + manifest.txt
+  Game/                        the floor engine
+    GameState.cs                 fields, construction and the surface the UI reads
+    GameState.*.cs               the same class split by area: Movement, Hunt, Powerups,
+                                 Conditions, Hearts, Vision, FloorContents, Tick, Setup
+    GameConfig / GameStatus      every tunable, and the state of one floor
+    GameEvent                    the moments the UI reacts to (the seam every sound hangs from)
+    GameFactory / StepRepeat     building a floor; turning a held key into one step
+    HunterView / Powerup*        read-only views and the five verbs' charge counts
+    Runs/                        the run across floors: Campaign (+ Floors, Draft, Gate, Rooms,
+                                 RoomOptions, Relics, Save), DraftFactory, RunModifiers,
+                                 RunSnapshot, DescentCondition*, Room* and Story* catalogs,
+                                 FloorFaces
+    Content/                     the authored records and catalogs: Card*, RelicCatalog,
+                                 FloorDefinition/FloorCatalog/FloorRule, CuriosityKind
+    Tutorial/                    Tutorial, TutorialStep, PracticeTutorial
 src/MazeGame.UI/
-  Frontends/                   RaylibFrontend (window loop) + ConsoleFrontend (fallback loop)
+  Program.cs                   composition root: builds Core objects, picks a frontend
+  Content/Generated/           committed sprite atlases (*-tiles.png), font.png + manifest.txt
+  Frontends/                   RaylibFrontend (+ Loop, Draw, Input, Screens), ConsoleFrontend
   Input/                       GameCommand + GameCommands (one key-to-rule mapping)
-  Rendering/                   IRenderer, PixelRenderer (the world, from the atlases) and
-                               RaylibRenderer (the chrome: title, HUD strips, hints, hearts, grain),
-                               FloorStyle/FloorChrome/FloorEmblem
-  Persistence/                 SaveStore and GardenProfile: the run and garden files
-                               (per-floor accent, weather, light, fog and HUD identity),
-                               ConsoleRenderer
-  Rendering/Pixels/            PixelLayout/PixelCamera/PixelView (viewport + integer scale),
-                               AtlasManifest/AssetPaths/TileAtlas, TileMask, PixelRenderer,
-                               PixelFont/PixelCards
-  Audio/                       Synth (oscillators, filters, reverb), SfxBank (22 recipes),
-                               MusicTheme/MusicCatalog (20 pieces, 20 melodies, 10 styles), ScoreRenderer
-                               (three stems per floor), MusicMix (state → intensity), AudioEngine
-                               (mixer), AudioDirector (Raylib device, silent fallback)
-  Program.cs                   composition root: builds the game, picks a frontend
-tools/AssetForge/
-  PixelCanvas.cs               index canvas + integer primitives (Rect, Line, Ellipse, ...)
-  Palette.cs                   the 16 palette roles, HSL derivation and the distance metric
-  Png.cs                       dependency-free RGBA PNG encoder (stored deflate)
-  Theme.cs                     Theme parameters (hues, family, floor/wall motif, feature, weather)
-                               + the twenty shipped themes
-  TileGrammar.cs               dispatch from a theme's floor/wall motif to its drawing routine
-  MotifTiles.cs                the nine new floor grammars, seven wall grammars, their faces,
-                               eleven signature objects and the per-floor emblem
-  CaveTiles.cs                 organic-cave grammar (boulders, moss), seeded per tile
-  WrongOrganicTiles.cs         root/vein/membrane grammar for Rootbound
-  WorkedStoneTiles.cs          course/grout/carved-band grammar for the drowned halls
-  Glyphs.cs                    5x7 bitmap face, ASCII 32-126, plus the heart and pip icons
-  FontAtlas.cs                 packs the glyphs into font.png (6x8 cells) for the manifest
-  Autotiler.cs                 16 edge + 47 blob tiles from open-side masks
-  Rig.cs                       the cast: explorer, killer, key, wisp, barrier, arch
-  SpriteCompiler.cs            atlas layout, writing, manifest and the --check pass
-  Program.cs                   CLI: --all / --theme <id> / --out <dir> / --check
-tests/MazeGame.Tests/
-  Abstractions/  Maze/         one test class per Core class, mirroring Core folders
-  Pathfinding/  Game/          GameTests use hand-built mazes from TestDoubles/TestLevels
-  Assets/                      pixel canvas, palette, PNG round-trip, compiler determinism
-  TestDoubles/                 FixedRandom (no-op shuffle) and known-shape test mazes
+  Rendering/                   IRenderer, RaylibRenderer (+ Campaign, Title), ConsoleRenderer,
+                               FloorStyle, FloorChrome, RaylibLayout
+  Rendering/Pixels/            PixelRenderer (+ World, Entities, Light, Camera, Weather),
+                               PixelCards (+ Chrome, Title, Draft, Floor, Room, Menus, Story,
+                               Tutorial), PixelFont, PixelLayout, PixelView, AtlasManifest,
+                               AssetPaths, TileAtlas, TileMask
+  Audio/                       Synth, SfxBank, SfxId, MusicTheme/MusicCatalog, ScoreRenderer,
+                               MusicMix, AudioEngine, AudioDirector
+  Persistence/                 SaveStore and GardenProfile
+tools/AssetForge/              the sprite compiler (PixelCanvas, Palette, Theme, the motif and
+                               wall grammars, Rig, Glyphs/FontAtlas, Png, SpriteCompiler)
+tests/MazeGame.Tests/          xUnit; folders mirror Core, one test class per Core class
+  Abstractions/ Maze/ Pathfinding/     the graded structures
+  Game/ Game/Runs/ Game/Content/       the floor engine, the run, the authored data
+  Game/Tutorials/ Assets/ Rendering/   the tutorial, the compiler and atlases, the renderers
+  Audio/ Persistence/ TestDoubles/
 ```
 
+The class table below names a project and folder per type. Types marked `Core / Game` now live
+in one of the four folders above — `Game/`, `Game/Runs/`, `Game/Content/` or `Game/Tutorial/` —
+chosen by role: the floor engine, the run across floors, the authored data, and the tutorial.
 ## Class responsibilities
 
 "Status" is `done` for code that exists and is tested, with the phase that delivered it.

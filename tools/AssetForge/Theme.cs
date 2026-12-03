@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using MazeGame.Core.Game.Content;
 
 namespace MazeGame.AssetForge;
 
@@ -384,7 +385,7 @@ public sealed record Theme
 /// The themes the game ships, one per floor of the campaign: twenty places, three shape languages.
 /// </summary>
 /// <remarks>
-/// The order matches <see cref="MazeGame.Core.Game.FloorCatalog"/> — theme index n is floor n + 1 —
+/// The order matches <see cref="MazeGame.Core.Game.Content.FloorCatalog"/> — theme index n is floor n + 1 —
 /// and <c>--check</c> holds two promises about it: neighbouring themes are far enough apart in
 /// colour, and they differ in at least two structural parameters, so a new floor cannot ship as a
 /// hue swap of the one before it.

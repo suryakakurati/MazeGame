@@ -1,6 +1,8 @@
 using System;
 using MazeGame.Core.Abstractions;
 using MazeGame.Core.Maze;
+using MazeGame.Core.Game.Runs;
+using MazeGame.Core.Game.Content;
 
 namespace MazeGame.Core.Game;
 

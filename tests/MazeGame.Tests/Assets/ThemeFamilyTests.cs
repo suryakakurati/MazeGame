@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using MazeGame.AssetForge;
 using MazeGame.Core.Game;
+using MazeGame.Core.Game.Content;
 
 namespace MazeGame.Tests.Assets;
 

@@ -3,7 +3,7 @@
 Thanks for working on the group project. This file explains how we write code, how to
 run the tests, and how to add features without breaking the architecture.
 
-If you are picking the project up cold, read [`HANDOFF.md`](HANDOFF.md) first.
+If you are picking the project up cold, read [`HANDOFF.md`](docs/HANDOFF.md) first.
 
 ## Before you start
 

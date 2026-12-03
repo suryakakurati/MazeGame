@@ -726,66 +726,66 @@ public static class ScoreRenderer
         switch (theme.Style)
         {
             case MusicStyle.Pulse:
-            {
-                // A sixteen-step arpeggio under the tune: it is what makes the floor move.
-                var chord = new[] { 0, 4, 7, 4 };
-                var frames = stepFrames * 2;
-
-                for (var bar = 0; bar < theme.BarsPerLoop; bar++)
                 {
-                    var degree = theme.Progression[bar % theme.Progression.Length];
+                    // A sixteen-step arpeggio under the tune: it is what makes the floor move.
+                    var chord = new[] { 0, 4, 7, 4 };
+                    var frames = stepFrames * 2;
 
-                    for (var step = 0; step < steps; step += 2)
+                    for (var bar = 0; bar < theme.BarsPerLoop; bar++)
                     {
-                        var tone = chord[(step / 2) % chord.Length];
-                        var midi = theme.Midi(degree + tone) + 24;
-                        AddPluck(theme, lead, (bar * barFrames) + (step * stepFrames), frames, midi, 0.34f);
-                    }
-                }
+                        var degree = theme.Progression[bar % theme.Progression.Length];
 
-                return;
-            }
+                        for (var step = 0; step < steps; step += 2)
+                        {
+                            var tone = chord[(step / 2) % chord.Length];
+                            var midi = theme.Midi(degree + tone) + 24;
+                            AddPluck(theme, lead, (bar * barFrames) + (step * stepFrames), frames, midi, 0.34f);
+                        }
+                    }
+
+                    return;
+                }
 
             case MusicStyle.Gamelan:
-            {
-                // The interlock: the melody again, three steps late and an octave down.
-                var offset = stepFrames * 3;
-                var degrees = theme.Melody.Degrees;
-                var noteFrames = stepFrames * theme.Melody.Spacing;
-
-                for (var index = 0; index < (lead.Length / noteFrames) + 1; index++)
                 {
-                    var start = (index * noteFrames) + offset;
-                    var bar = (start % lead.Length) / barFrames;
-                    var degree = theme.Progression[bar % theme.Progression.Length] + degrees[index % degrees.Length];
+                    // The interlock: the melody again, three steps late and an octave down.
+                    var offset = stepFrames * 3;
+                    var degrees = theme.Melody.Degrees;
+                    var noteFrames = stepFrames * theme.Melody.Spacing;
 
-                    AddPluck(theme, lead, start, (int)(noteFrames * 0.9), theme.Midi(degree) + 12, 0.30f);
+                    for (var index = 0; index < (lead.Length / noteFrames) + 1; index++)
+                    {
+                        var start = (index * noteFrames) + offset;
+                        var bar = (start % lead.Length) / barFrames;
+                        var degree = theme.Progression[bar % theme.Progression.Length] + degrees[index % degrees.Length];
+
+                        AddPluck(theme, lead, start, (int)(noteFrames * 0.9), theme.Midi(degree) + 12, 0.30f);
+                    }
+
+                    return;
                 }
-
-                return;
-            }
 
             case MusicStyle.Machine:
-            {
-                // An offbeat metal tick that keeps the odd meter countable.
-                for (var bar = 0; bar < theme.BarsPerLoop; bar++)
                 {
-                    var degree = theme.Progression[bar % theme.Progression.Length];
-
-                    for (var step = 3; step < steps; step += 5)
+                    // An offbeat metal tick that keeps the odd meter countable.
+                    for (var bar = 0; bar < theme.BarsPerLoop; bar++)
                     {
-                        AddPluck(
-                            theme,
-                            lead,
-                            (bar * barFrames) + (step * stepFrames),
-                            stepFrames,
-                            theme.Midi(degree + 7) + 24,
-                            0.22f);
-                    }
-                }
+                        var degree = theme.Progression[bar % theme.Progression.Length];
 
-                return;
-            }
+                        for (var step = 3; step < steps; step += 5)
+                        {
+                            AddPluck(
+                                theme,
+                                lead,
+                                (bar * barFrames) + (step * stepFrames),
+                                stepFrames,
+                                theme.Midi(degree + 7) + 24,
+                                0.22f);
+                        }
+                    }
+
+                    return;
+                }
 
             default:
                 return;
@@ -827,13 +827,13 @@ public static class ScoreRenderer
                     break;
 
                 case MusicStyle.Drone:
-                {
-                    var seconds = frames / (double)Synth.SampleRate;
-                    level = Synth.Sustain(t, seconds, seconds * 0.3, seconds * 0.4) * gain * 0.9;
-                    lead[(startFrame + index) % lead.Length] +=
-                        ((Synth.SineFast(phase) * 0.8f) + (Synth.SineFast(partial) * 0.1f)) * (float)level;
-                    break;
-                }
+                    {
+                        var seconds = frames / (double)Synth.SampleRate;
+                        level = Synth.Sustain(t, seconds, seconds * 0.3, seconds * 0.4) * gain * 0.9;
+                        lead[(startFrame + index) % lead.Length] +=
+                            ((Synth.SineFast(phase) * 0.8f) + (Synth.SineFast(partial) * 0.1f)) * (float)level;
+                        break;
+                    }
 
                 case MusicStyle.Procession:
                     level = Synth.Pluck(t, 0.34, 0.01) * gain;
@@ -874,15 +874,15 @@ public static class ScoreRenderer
                     break;
 
                 default:
-                {
-                    var seconds = frames / (double)Synth.SampleRate;
-                    level = Synth.Sustain(t, seconds, seconds * 0.25, seconds * 0.35) * gain;
-                    lead[(startFrame + index) % lead.Length] +=
-                        ((Synth.SineFast(phase) * 0.6f) +
-                         (Synth.SineFast(partial) * 0.2f) +
-                         (Synth.SineFast(third) * 0.1f)) * (float)level;
-                    break;
-                }
+                    {
+                        var seconds = frames / (double)Synth.SampleRate;
+                        level = Synth.Sustain(t, seconds, seconds * 0.25, seconds * 0.35) * gain;
+                        lead[(startFrame + index) % lead.Length] +=
+                            ((Synth.SineFast(phase) * 0.6f) +
+                             (Synth.SineFast(partial) * 0.2f) +
+                             (Synth.SineFast(third) * 0.1f)) * (float)level;
+                        break;
+                    }
             }
 
             phase = Synth.Advance(phase, hertz);

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using MazeGame.Core.Game;
 using MazeGame.UI.Rendering;
+using MazeGame.Core.Game.Content;
 
 namespace MazeGame.Tests.Rendering;
 

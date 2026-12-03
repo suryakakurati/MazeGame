@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using MazeGame.Core.Game;
 using MazeGame.UI.Rendering.Pixels;
+using MazeGame.Core.Game.Content;
 
 namespace MazeGame.Tests.Rendering;
 

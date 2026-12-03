@@ -2,6 +2,7 @@ using System;
 using MazeGame.Core.Game;
 using MazeGame.Core.Pathfinding;
 using MazeGame.Tests.TestDoubles;
+using MazeGame.Core.Game.Content;
 
 namespace MazeGame.Tests.Game;
 

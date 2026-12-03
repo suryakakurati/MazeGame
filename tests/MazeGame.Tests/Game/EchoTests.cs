@@ -7,6 +7,8 @@ using MazeGame.Core.Maze;
 using MazeGame.Core.Pathfinding;
 using MazeGame.Tests.TestDoubles;
 using Xunit;
+using MazeGame.Core.Game.Content;
+using MazeGame.Core.Game.Runs;
 
 namespace MazeGame.Tests.Game;
 

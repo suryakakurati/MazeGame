@@ -4,6 +4,8 @@ using MazeGame.Core.Game;
 using MazeGame.Core.Maze;
 using MazeGame.UI.Rendering.Pixels;
 using Raylib_cs;
+using MazeGame.Core.Game.Content;
+using MazeGame.Core.Game.Runs;
 
 namespace MazeGame.UI.Rendering;
 

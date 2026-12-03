@@ -1,5 +1,6 @@
 using MazeGame.Core.Game;
 using MazeGame.UI.Audio;
+using MazeGame.Core.Game.Content;
 
 namespace MazeGame.Tests.Audio;
 

@@ -3,6 +3,7 @@ using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using MazeGame.Core.Game;
+using MazeGame.Core.Game.Runs;
 
 namespace MazeGame.UI.Persistence;
 

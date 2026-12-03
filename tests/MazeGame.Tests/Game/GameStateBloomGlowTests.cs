@@ -2,6 +2,8 @@ using System;
 using MazeGame.Core.Game;
 using MazeGame.Core.Maze;
 using MazeGame.Tests.TestDoubles;
+using MazeGame.Core.Game.Content;
+using MazeGame.Core.Game.Runs;
 
 namespace MazeGame.Tests.Game;
 
